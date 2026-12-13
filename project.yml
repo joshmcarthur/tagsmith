@@ -1,0 +1,44 @@
+name: TagSmith
+options:
+  bundleIdPrefix: com.joshmcarthur
+  deploymentTarget:
+    iOS: "17.0"
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TagSmith:
+    type: application
+    platform: iOS
+    sources: [TagSmith]
+    entitlements:
+      path: TagSmith/TagSmith.entitlements
+      properties:
+        com.apple.developer.nfc.readersession.formats: [NDEF]
+    info:
+      path: TagSmith/Info.plist
+      properties:
+        CFBundleDisplayName: TagSmith
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: TagSmith scans QR codes to read the URL to write to a tag.
+        NFCReaderUsageDescription: TagSmith writes a URL to an NFC tag, checks it, and locks it.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.joshmcarthur.tagsmith
+        TARGETED_DEVICE_FAMILY: "1"
+  TagSmithTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TagSmithTests]
+    dependencies:
+      - target: TagSmith
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.joshmcarthur.tagsmith.tests

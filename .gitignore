@@ -1,0 +1,8 @@
+*.xcodeproj
+Config/Local.xcconfig
+TagSmith/Info.plist
+TagSmith/TagSmith.entitlements
+DerivedData/
+build/
+xcuserdata/
+.DS_Store
